@@ -13,6 +13,9 @@ export enum VoucherTypeEnum {
   JOURNAL = 'JOURNAL',
   PAYMENT = 'PAYMENT',
   RECEIPT = 'RECEIPT',
+  CONTRA = 'CONTRA',
+  CREDIT_NOTE = 'CREDIT NOTE',
+  DEBIT_NOTE = 'DEBIT NOTE',
 }
 
 export class FinanceVoucherQueryDto {

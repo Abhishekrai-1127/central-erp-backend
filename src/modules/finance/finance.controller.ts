@@ -24,7 +24,7 @@ export class FinanceController {
 
   @Get('vouchers')
   @Roles(UserRole.ADMIN, UserRole.ACCOUNTANT)
-  @ApiOperation({ summary: 'List journal / payment / receipt vouchers' })
+  @ApiOperation({ summary: 'List journal / payment / receipt / contra / credit & debit note vouchers' })
   @ApiResponse({ status: 200, description: 'Returns financial vouchers list.' })
   getVouchers(@Query() query: FinanceVoucherQueryDto) {
     return this.financeService.getVouchers(query);
