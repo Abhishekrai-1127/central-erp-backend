@@ -74,3 +74,89 @@ export class CreateVoucherDto {
   @IsOptional()
   narration?: string;
 }
+
+export class CreateAccountDto {
+  @ApiProperty({ example: '1012' })
+  @IsString()
+  @IsNotEmpty()
+  accountCode: string;
+
+  @ApiProperty({ example: 'HDFC Current Account' })
+  @IsString()
+  @IsNotEmpty()
+  accountName: string;
+
+  @ApiProperty({ enum: AccountTypeEnum, example: AccountTypeEnum.ASSET })
+  @IsEnum(AccountTypeEnum)
+  @IsNotEmpty()
+  accountType: AccountTypeEnum;
+
+  @ApiPropertyOptional({ example: 0.0 })
+  @IsNumber()
+  @IsOptional()
+  balance?: number;
+
+  @ApiPropertyOptional({ example: 'INR' })
+  @IsString()
+  @IsOptional()
+  currency?: string;
+}
+
+export class UpdateAccountDto {
+  @ApiPropertyOptional({ example: 'HDFC Current Account' })
+  @IsString()
+  @IsOptional()
+  accountName?: string;
+
+  @ApiPropertyOptional({ enum: AccountTypeEnum, example: AccountTypeEnum.ASSET })
+  @IsEnum(AccountTypeEnum)
+  @IsOptional()
+  accountType?: AccountTypeEnum;
+
+  @ApiPropertyOptional({ example: 100000.0 })
+  @IsNumber()
+  @IsOptional()
+  balance?: number;
+}
+
+export class UpdateVoucherDto {
+  @ApiPropertyOptional({ example: 'JV-2026-001' })
+  @IsString()
+  @IsOptional()
+  voucherNo?: string;
+
+  @ApiPropertyOptional({ enum: VoucherTypeEnum, example: VoucherTypeEnum.JOURNAL })
+  @IsEnum(VoucherTypeEnum)
+  @IsOptional()
+  type?: VoucherTypeEnum;
+
+  @ApiPropertyOptional({ example: '2026-05-07' })
+  @IsString()
+  @IsOptional()
+  date?: string;
+
+  @ApiPropertyOptional({ example: 45000.0 })
+  @IsNumber()
+  @IsOptional()
+  amount?: number;
+
+  @ApiPropertyOptional({ example: '1010 - Main Bank Account' })
+  @IsString()
+  @IsOptional()
+  debitAccount?: string;
+
+  @ApiPropertyOptional({ example: '2010 - Accounts Payable' })
+  @IsString()
+  @IsOptional()
+  creditAccount?: string;
+
+  @ApiPropertyOptional({ example: 'Updated narration' })
+  @IsString()
+  @IsOptional()
+  narration?: string;
+
+  @ApiPropertyOptional({ example: 'POSTED' })
+  @IsString()
+  @IsOptional()
+  status?: string;
+}
