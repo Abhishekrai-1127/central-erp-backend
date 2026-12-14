@@ -1,13 +1,16 @@
-# FIX (perf): pin the pnpm version via `corepack prepare` instead of a bare
-# `corepack enable`, so corepack resolves it locally instead of asking the
-# registry which version to activate on every build.
+# Pin pnpm version globally and redeclare in each stage so Corepack activates
+# the exact same version everywhere instead of falling back to pnpm@*.
 ARG PNPM_VERSION=11.25.0
 
 FROM node:22-alpine AS builder
 
+ARG PNPM_VERSION
+
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+RUN corepack enable && \
+    corepack prepare pnpm@${PNPM_VERSION} --activate && \
+    pnpm --version
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
@@ -22,20 +25,23 @@ RUN pnpm run build
 
 FROM node:22-alpine AS production
 
+ARG PNPM_VERSION
 ARG BUILD_NUMBER
 ARG GIT_COMMIT
 ARG GIT_BRANCH
 ARG BUILD_TIME
 
-ENV BUILD_NUMBER=$BUILD_NUMBER \
+ENV NODE_ENV=production \
+    BUILD_NUMBER=$BUILD_NUMBER \
     GIT_COMMIT=$GIT_COMMIT \
     GIT_BRANCH=$GIT_BRANCH \
     BUILD_TIME=$BUILD_TIME
 
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
-
+RUN corepack enable && \
+    corepack prepare pnpm@${PNPM_VERSION} --activate && \
+    pnpm --version
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
